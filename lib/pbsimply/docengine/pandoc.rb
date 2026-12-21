@@ -9,6 +9,14 @@ class PBSimply
 
     # Pandoc processor
     class Pandoc < PBSimply
+      class ProcessorConfig
+        def initialize
+          @variables = {}
+        end
+
+        attr :variables
+      end
+
       def initialize(config)
         @pandoc_default_file = {}
 
@@ -59,6 +67,14 @@ class PBSimply
       def process_document(dir, filename, frontmatter, orig_filepath, ext, procdoc)
         doc = nil
 
+        unless @processor_config[:pandoc].variables.empty?
+          if @pandoc_default_file["variables"]
+            @pandoc_default_file["variables"].merge(@processor_config[:pandoc].variables)
+          else
+            @pandoc_default_file["variables"] = @processor_config[:pandoc].variables
+          end
+        end
+
         File.open(@workfile_pandoc_defaultfiles, "w") {|f| YAML.dump(@pandoc_default_file, f)}
         File.open(@workfile_frontmatter, "w") {|f| YAML.dump(frontmatter, f)}
 
@@ -86,6 +102,14 @@ class PBSimply
 
       def target_file_extensions
         [".md", ".rst"] + @pandoc_input_extmap.keys
+      end
+
+      private
+
+      def get_processor_config
+        return {
+          pandoc: ProcessorConfig.new
+        }
       end
     end
   end

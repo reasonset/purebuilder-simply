@@ -171,6 +171,8 @@ class PBSimply
     @logger = JsonlLogger.new config["enable_jsonl_log"]
     @titlemap_db = TitleMapDB.new config["enable_titlemap"]
 
+    @processor_config = get_processor_config
+
     $debug = (ENV["DEBUG"] == "yes")
   end
 
@@ -480,6 +482,8 @@ class PBSimply
     @this_time_processed.push({source: orig_filepath, dest: outpath, frontmatter: frontmatter})
   end
 
+  attr_reader :processor_config
+
   ###############################################
   #      PRIVATE METHODS (treat document)       #
   ###############################################
@@ -534,5 +538,9 @@ class PBSimply
       new_indexes[doc.filename] = doc.effective_forntmatter
     end
     @db.dump(new_indexes)
+  end
+
+  def get_processor_config
+    return {}
   end
 end

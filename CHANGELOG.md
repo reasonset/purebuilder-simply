@@ -2,6 +2,10 @@
 
 ## Version 3: Add Hooks, Theme, Initializer
 
+### v3.10.0 2026-12-22
+
+* Add `processor_config[:pandoc]`
+
 ### v3.9.0 2026-11-06
 
 * Add `page_url_external` to frontmatter set by system.
